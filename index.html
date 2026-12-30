@@ -66,12 +66,15 @@ body:not(.ai) .ai-only,body.ai .ai-not{display:none}
 .chk{border-top:1.5px solid var(--ink);margin:4px 0 14px;padding-top:10px}.chk p{margin:0 0 8px}.chk div{display:flex;flex-wrap:wrap;gap:8px}
 .chk button{border:1.5px solid var(--ink);text-align:start}.chk .ok{background:#1d6b3a;color:#fff;border-color:#fff}.chk .no{background:#8c1410;color:#fff;border-color:#fff}
 #home{position:fixed;inset:0;z-index:5;background:#f3ecdc;background:#fff;color:#17171d;overflow:auto;display:flex;flex-direction:column}
-#home h1{font:700 38px/1.05 Literata,Georgia,serif;margin:22px 20px 4px}#home p{margin:0 20px 16px}
+#home .hero{display:block;position:static;padding:0;background:#1c2350;color:#fff;flex:none;overflow:hidden}
+#home h1{font:700 clamp(38px,12.6vw,50px)/1.1 Literata,Georgia,serif;margin:18px 20px 6px}#home p{margin:0 20px 20px}
+.strip{display:flex;flex-wrap:wrap;height:178px;margin:0 -14px;overflow:hidden}.strip i{flex:1 0 68px;height:100%;position:relative}
+.strip i>svg{position:absolute;left:-14px;top:0;width:calc(100% + 28.5px);height:100%;clip-path:polygon(28px 0,100% 0,calc(100% - 28px) 100%,0 100%)}
 #home div{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(118px,1fr)}
 #home button{position:relative;overflow:hidden;border-radius:0;text-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px;line-height:1.25}
 #home b{font-size:clamp(25px,7.4vw,46px);line-height:1.1}
 #home [aria-current]{box-shadow:inset 0 0 0 5px currentColor}#home :focus-visible{outline-offset:-6px;outline-color:currentColor}
-@media(min-width:700px){#home div{grid-template-columns:repeat(4,minmax(0,1fr))}#home button{padding:18px 22px}#home h1{font-size:52px;margin:32px 22px 6px}#home p{margin:0 22px 22px}}
+@media(min-width:700px){#home div{grid-template-columns:repeat(4,minmax(0,1fr))}#home button{padding:18px 22px}#home h1{font-size:60px;margin:22px 22px 6px}#home p{margin:0 22px 26px}.strip{height:230px}#home b{font-size:clamp(27px,3.7vw,46px)}}
 </style>
 <section id="ob" hidden></section>
 <section id="home" hidden data-ul="language"></section>
@@ -750,9 +753,12 @@ $('lvl-l').textContent=u('n_'+l);$('q').placeholder=u('search');$('q').value='';
 }
 const LEVEL=['','Beginner','Intermediate','Advanced'],lvl=v=>u('l'+v);
 const pic=a=>`<svg class="pic" viewBox="50 0 300 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${A[a][3]}</svg>`;
+// slanted slices of each language's first picture; more of them fit on a wider screen
+const MID={en:198,tl:168,pt:178};
+const strip=()=>`<span class="strip" aria-hidden="true">${['en','fr','ru','ja','hi','es','zh','it','ko','pt','tl','de','yue'].map(k=>`<i><svg viewBox="${(MID[k]||200)-76} -8 152 248" preserveAspectRatio="xMidYMax slice" style="background:${SCENE[k][0][0]}">${SCENE[k][0][3]}</svg></i>`).join('')}</span>`;
 function home(){
   hush();const own=S.langs||[],all=targets(),order=[...own.filter(k=>all.includes(k)),...all.filter(k=>!own.includes(k))];
-  $('home').innerHTML=`<h1>LinguaScroll</h1><p>${u('home_p')}</p><div>${order.map(k=>{const l=LANG[k],b=S.by[k];return`<button id="l-${k}" data-l="${k}" ${tint(l.c,l.i)}${k===S.lang?' aria-current="true"':''}>${sight(k)}<b lang="${k}">${l.hi}</b><span>${l.n===u('n_'+k)?'':`<span lang="${k}">${l.n}</span><br>`}${u('n_'+k)}${b?.level?`, ${mine()==='de'?lvl(b.level):lvl(b.level).toLowerCase()}`:''}${b?.words.length?`, ${u('nsaved',b.words.length)}`:''}</span></button>`}).join('')}</div>`;
+  $('home').innerHTML=`<header class="hero">${strip()}<h1>LinguaScroll</h1><p>${u('home_p')}</p></header><div>${order.map(k=>{const l=LANG[k],b=S.by[k];return`<button id="l-${k}" data-l="${k}" ${tint(l.c,l.i)}${k===S.lang?' aria-current="true"':''}>${sight(k)}<b lang="${k}">${l.hi}</b><span>${l.n===u('n_'+k)?'':`<span lang="${k}">${l.n}</span><br>`}${u('n_'+k)}${b?.level?`, ${mine()==='de'?lvl(b.level):lvl(b.level).toLowerCase()}`:''}${b?.words.length?`, ${u('nsaved',b.words.length)}`:''}</span></button>`}).join('')}</div>`;
   $('home').hidden=false;$('home').scrollTop=0;
 }
 let O=null;
