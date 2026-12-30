@@ -2,7 +2,9 @@
 
 Learn a language by scrolling. Each card is a short text with the pronunciation above every word and the meaning below it.
 
-Languages: Traditional Chinese (with Cantonese and Taiwanese readings), Cantonese, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean and Tagalog.
+Languages to learn: Traditional Chinese (with Cantonese and Taiwanese readings), Cantonese, Spanish, French, German, Italian, Portuguese, Russian, Japanese, Korean, Tagalog, Hindi and English.
+
+You can learn from English, Spanish, Traditional or Simplified Chinese, Hindi, French, Portuguese, Russian, German, Japanese, Korean, Italian or Tagalog. The app's buttons, word meanings, translations and grammar lessons all switch to that language, and it is left out of the languages offered.
 
 ## Run it
 
@@ -23,5 +25,7 @@ Listening uses the voices on your device. Saved words and progress stay in your 
 - Word meanings: [Wiktionary](https://en.wiktionary.org), CC BY-SA; [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), CC BY-SA 4.0; [kengdic](https://github.com/garfieldnate/kengdic), MPL 2.0; [Korean Basic Dictionary](https://krdict.korean.go.kr), National Institute of Korean Language, CC BY-SA 2.0 KR
 - Base forms and pronunciation: [Langle](https://github.com/stkhat/langle), CC BY-SA 4.0; [ipa-dict](https://github.com/open-dict-data/ipa-dict), MIT
 - Cantonese and Taiwanese readings: [ToJyutping](https://github.com/CanCLID/ToJyutping), [Taibun](https://github.com/andreihar/taibun)
+- Meanings in languages other than English: [Langle](https://github.com/stkhat/langle) dictionaries, built from Wiktionary, Wikidata and EJDict, CC BY-SA 4.0
+- Sentences in languages other than English: human translations from Tatoeba, FLORES-200 and African Storybook where they exist; the rest were made by a program with [Mozilla's Firefox translation models](https://github.com/mozilla/translations), MPL 2.0
 
 The meanings were shortened, matched to each text automatically and partly corrected by hand. The annotated data in `data/` is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
