@@ -14,7 +14,7 @@ It is one HTML page plus JSON files, with no build step. The page loads its data
 
 Then open http://localhost:8000.
 
-Listening uses the voices on your device. Saved words and progress stay in your browser. Settings (Aa) can save them as a backup file or code and load them on another device. Claude's writing feedback only appears when the app runs on claude.ai.
+Listening uses the voices on your device. Saved words and progress stay in your browser. Settings (Aa) can save them as a backup file or code and load them on another device. In Chrome and Edge it can also keep one file up to date by itself. Claude's writing feedback only appears when the app runs on claude.ai.
 
 ## Sources
 
