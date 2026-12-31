@@ -694,10 +694,10 @@ const easy=(p,l)=>{const k=l+p;return memo[k]??(memo[k]=l==='zh'?fromPinyin(p):l
 
 let READ=null,reading=null; // {word:[Jyutping, Tâi-lô]}, fetched the first time someone wants it
 const readings=()=>reading||(reading=fetch('data/readings.json').then(r=>r.ok?r.json():Promise.reject()).then(r=>{READ=r;look()}).catch(()=>{reading=null}));
-const rd=z=>READ&&z&&(READ[z]||READ[z.replace('·','')]); // '·' marks a word from an old text, which keeps its literary Taiwanese reading
-const lit=(z,t)=>S.lang==='zh'&&t?.k==='old'?'·'+z:z;
+const rd=z=>READ&&z&&(READ[z]||READ[z.replace(/^[·~]/,'')]); // '·' marks a word from an old text, which keeps its literary Taiwanese reading
+const lit=(z,t)=>S.lang==='zh'?t?.abc?'~'+z:t?.k==='old'?'·'+z:z:z; // '~': the lesson on Mandarin tones, which stays Mandarin
 const both=(p,z)=>({zh:()=>[pinyin(p),zhuyin(p),easy(p,'zh'),rd(z)?.[0]||'',rd(z)?.[1]||''],yue:()=>[p,easy(p,'yue')],ru:()=>[latin(p),p,easy(p,'ru')],ja:()=>[romaji(p),p,easy(p,'ja')],ko:()=>[p.replace(/·/g,''),easy(p,'ko')],hi:()=>[p,easy(p,'hi')],en:()=>[p]}[S.lang]||(()=>[easy(p,S.lang),p]))(); // every style, in the order of LANG.say
-const say=(p,z)=>{if(!p)return'';const i=L().say.findIndex(x=>x[0]===B().p);return both(p,z)[i<0?0:i]};
+const say=(p,z)=>{if(!p)return'';if(z?.[0]==='~'&&/jp|tai/.test(B().p))return pinyin(p);const i=L().say.findIndex(x=>x[0]===B().p);return both(p,z)[i<0?0:i]};
 const font=t=>t.k==='old'?'kai':'sans';
 const hl=()=>({zh:'zh-Hant',yue:'zh-HK'})[S.lang]||S.lang;
 const canTalk='speechSynthesis'in window;
@@ -1048,7 +1048,7 @@ function tones(l,sum){
   const a=TONES[l],mean=k=>W.find(r=>r[0]===k)?.[2]||(k==='麻'?u('tz_hemp'):'');
   const w=a.rows.map(r=>r.map(([c,p,k])=>[esc(c),esc(p),esc(mean(k||c)),esc(c)]));
   const p=a.rows.flat().find(x=>x[0]===a.q[0])[1];
-  return{id:l+'-tones',k:'gram',abc:1,t:esc(u(a.t)),why:esc(u(a.why)),q:[esc(u('tone_q',say(p,a.q[0]))),...a.q.map(esc)],n:-1,gl:1,num:1,sum,w,raw:'',z:a.rows.flat().map(x=>x[0]).join(''),tr:'',a:'book'};
+  return{id:l+'-tones',k:'gram',abc:1,t:esc(u(a.t)),why:esc(u(a.why)),q:[esc(u('tone_q',say(p,lit(a.q[0],{abc:1})))),...a.q.map(esc)],n:-1,gl:1,num:1,sum,w,raw:'',z:a.rows.flat().map(x=>x[0]).join(''),tr:'',a:'book'};
 }
 /* ---------- feed ---------- */
 const lessonLine=t=>u('gram'+t.gl,t.num,t.sum)+(B().done?.[t.id]?', '+u('isdone'):'');
@@ -1059,7 +1059,7 @@ return`<article class="card${head?'':' big-t'}" data-id="${t.id}" style="--bg:${
 ${head?`<h2>${head}</h2>`:''}<p class="by">${sub}</p>${g?`<p class="why">${t.why}</p>`:''}
 ${t.w.map((l,i)=>`<div class="ln">${l.map((w,j)=>`<button class="w" data-w="${i},${j}"><span class="p" data-p="${w[1]}" data-z="${lit(w[3]||bare(w[0]),t)}">${say(w[1],lit(w[3]||bare(w[0]),t))||"&nbsp;"}</span><b class="${font(t)}" lang="${hl()}">${w[0]}</b><span class="m">${w[2]||"?"}</span></button>`).join('')}</div>${t.brk?.[i]?`<p class="tr eg" tabindex="-1">${t.brk[i]}</p>`:''}`).join('')}
 ${g?`<div class="chk"><p><b>${u('check')}</b> ${t.q[0]}</p><div>${[1,2,3].map(i=>(i+t.num)%3+1).map(i=>`<button data-ans="${i}" lang="${hl()}">${t.q[i]}</button>`).join('')}</div></div>`:`<p class="tr" tabindex="-1">${t.tr}</p>`}
-<div class="act">${canTalk?`<button data-do="play">${listen()}</button>`:''}<button data-do="save" aria-pressed="${on}">${u(on?'saved':'save')}</button><button data-do="next">${u('next')}</button></div>
+<div class="act">${canTalk?`<button data-do="play">${listen(t.id)}</button>`:''}<button data-do="save" aria-pressed="${on}">${u(on?'saved':'save')}</button><button data-do="next">${u('next')}</button></div>
 </div><div class="art" aria-hidden="true"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice">${svg}</svg></div></article>`};
 /* ---------- writing: translate a text from the library, or answer a prompt; compare, or ask Claude ---------- */
 const PLV=[2,2,2,2,2,2,3,3,3,3,3,3,3];
@@ -1182,13 +1182,14 @@ function start(first){
 const go=d=>{const c=d>0?cur?.nextElementSibling:cur?.previousElementSibling;c?.scrollIntoView({behavior:smooth()})};
 
 /* ---------- voice ---------- */
-const hok=()=>S.lang==='zh'&&B().p==='tai';
-const listen=()=>u('listen')+(hok()?` (${u('taiwanese')})`:'');
+let manda=false;const tones_=id=>S.lang==='zh'&&/-tones$/.test(id||'');
+const hok=()=>S.lang==='zh'&&B().p==='tai'&&!manda;
+const listen=b=>u('listen')+(S.lang==='zh'&&B().p==='tai'&&!tones_(b?.closest?b.closest('[data-id]')?.dataset.id:b)?` (${u('taiwanese')})`:'');
 /* Taiwanese Hokkien: no device has a voice for it, so play the recordings of the Ministry of Education's dictionary.
    data/tai.json: w = clips for each word, c = five numbers per clip: bundle, first byte, length, and where the speech starts and ends (1/100 s) */
 let TAI=null,taiing=null;const tape=new Audio(),clips=new Map();tape.preload='auto';
 const tai=()=>taiing||(taiing=fetch('data/tai.json').then(r=>r.ok?r.json():Promise.reject()).then(r=>TAI=r).catch(()=>{taiing=null}));
-const said=z=>TAI&&(TAI.w[z]||TAI.w[z.replace('·','')])||'';
+const said=z=>TAI?.w[z]??TAI?.w[z.replace('·','')]??'';
 const packs=new Map();
 function clip(i){
   if(!clips.has(i)){
@@ -1226,9 +1227,9 @@ async function playTai(ws,on,end){
   tape.pause();end?.(1);
 }
 let job=0;
-function hush(){job++;tape.pause();playTai.stop?.();playTai.stop=null;if(canTalk&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();for(const l of document.querySelectorAll('.ln.on'))l.classList.remove('on');for(const b of document.querySelectorAll('[data-do=play]')){b.textContent=listen();delete b.dataset.on}}
+function hush(){job++;manda=false;tape.pause();playTai.stop?.();playTai.stop=null;if(canTalk&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();for(const l of document.querySelectorAll('.ln.on'))l.classList.remove('on');for(const b of document.querySelectorAll('[data-do=play]')){b.textContent=listen(b);delete b.dataset.on}}
 S.r={'0.85':'0.7','0.6':'0.5'}[S.r]||S.r;
-const vlang=()=>S.lang==='zh'&&B().p==='jp'?'zh-HK':L().v;
+const vlang=()=>S.lang==='zh'&&B().p==='jp'&&!manda?'zh-HK':L().v;
 /* all device voices for the language, clearest first */
 function voices(){
   if(!canTalk)return[];
@@ -1285,7 +1286,7 @@ function phrases(l){
 function play(c,b){
   if(b.dataset.on)return hush();
   hush();const me=job,t=ALL.get(c.dataset.id),ls=[...c.querySelectorAll('.ln')];b.textContent=u('stop');b.dataset.on=1;
-  const all=t.abc?t.w.flatMap((l,i)=>l.map(w=>[w[3],i])):t.w.flatMap((l,i)=>phrases(l).map(p=>[hok()?p.map(w=>lit(w,t)):p,i]));
+  manda=tones_(t.id);const all=t.abc?t.w.flatMap((l,i)=>l.map(w=>[w[3],i])):t.w.flatMap((l,i)=>phrases(l).map(p=>[hok()?p.map(w=>lit(w,t)):p,i]));
   const from=n=>{if(me!==job)return;if(n>=all.length)return hush();const[p,i]=all[n];speak(p,()=>ls.forEach((x,j)=>x.classList.toggle('on',i===j)),()=>from(n+1))};from(0);
 }
 
@@ -1294,7 +1295,7 @@ function look(){
   const hk=B().p==='en'?S.lang:S.lang+'_'+B().p;$('hint').textContent=HINT[hk]||'';$('hint').hidden=!HINT[hk]||mine()!=='en';
   S.z?root.style.setProperty('--z',S.z+'px'):root.style.removeProperty('--z');
   if(S.lang==='zh'&&/jp|tai/.test(B().p)&&!READ)readings();if(hok())tai();
-  for(const b of document.querySelectorAll('[data-do=play]'))if(!b.dataset.on)b.textContent=listen();
+  for(const b of document.querySelectorAll('[data-do=play]'))if(!b.dataset.on)b.textContent=listen(b);
   for(const p of document.querySelectorAll('[data-p]'))p.textContent=say(p.dataset.p,p.dataset.z)||'\u00a0';
   for(const g of document.querySelectorAll('.seg[data-k]'))for(const b of g.children)b.setAttribute('aria-pressed',(g.dataset.k==='p'||g.dataset.k==='level'?B():S)[g.dataset.k]===b.dataset.v);
 }
@@ -1444,7 +1445,7 @@ for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=
   if(b.dataset.go){for(const x of document.querySelectorAll('dialog[open]'))x.close();const t=ALL.get(b.dataset.go);if(B().f!=='all'&&B().f!==t.k){B().f='all';keep()}start(t.id)}
   else if(b.dataset.word){const w=B().words[b.dataset.word];d.close();openWord(w[0],w[1],w[2],w[0],w[3])}
   else if(b.hasAttribute('data-quiz')){d.close();cfg.from='mine';quizHome()}
-  else if(b.hasAttribute('data-say')){hush();speak(lit(word[0],ALL.get(word[3])))}
+  else if(b.hasAttribute('data-say')){hush();manda=tones_(word[3]);speak(manda?word[0]:lit(word[0],ALL.get(word[3])))}
   else if(b.hasAttribute('data-keep')){toggle(word);d.close()}
   else if(b.parentNode.dataset.k){const k=b.parentNode.dataset.k;(k==='p'||k==='level'?B():S)[k]=b.dataset.v;keep();look();if(k==='p')voiceList();if(k==='level')start();else if(k==='lv')start(B().f==='old'||B().f==='new'||B().f==='tale'?cur?.dataset.id:null);else cur?.scrollIntoView()}
 });
