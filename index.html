@@ -150,6 +150,8 @@ dialog h3{margin:14px 0 4px;font-size:16px}
 dialog .big{font-size:60px;line-height:1.2;margin:0}
 dialog p{margin:4px 0}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
+.pace{display:flex;align-items:center;gap:12px;max-width:420px}.pace input{flex:1;min-width:0;height:44px;margin:0;accent-color:currentColor;cursor:pointer}.pace output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+#pace{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:20;padding:2px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}#pace[hidden]{display:none}
 .seg button,.list button{border:1.5px solid #1b1b22}
 .seg [aria-pressed=true]{background:#1b1b22;color:#fff}
 .list{display:grid;gap:6px}
@@ -191,7 +193,7 @@ input{font:inherit;width:100%;min-height:48px;padding:0 14px;border:1.5px solid 
   <h3 data-u="size">Text size</h3>
   <div class="seg" data-k="z"><button id="s-s" data-v="26" data-u="small">Small</button><button id="s-m" data-v="" data-u="medium">Medium</button><button id="s-l" data-v="42" data-u="large">Large</button></div>
   <h3 data-u="speed">Voice speed</h3>
-  <div class="seg" data-k="r"><button id="s-slow" data-v="0.5" data-u="vslow">Very slow</button><button id="s-norm" data-v="0.7" data-u="slow">Slow</button><button id="s-fast" data-v="0.9" data-u="normal">Normal</button></div>
+  <div class="pace"><input type="range" class="rate" id="s-rate" min="0.4" max="1.3" step="0.05"><output></output></div>
   <div id="vbox"><h3><label for="vpick" data-u="voice">Voice</label></h3>
   <select id="vpick" style="width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;border:1.5px solid #1b1b22;border-radius:10px;background:#fff;color:#1b1b22"></select></div>
   <h3 data-u="diff">Difficulty of speech and study sentences</h3>
@@ -215,7 +217,7 @@ input{font:inherit;width:100%;min-height:48px;padding:0 14px;border:1.5px solid 
   <p data-only="zh">Graded study: <a href="https://github.com/no7z/hsk-sentences-audio">hsk-sentences-audio</a>, CC BY-SA 4.0, converted to Traditional. Word meanings: <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>, CC BY-SA 4.0, shortened.</p>
   <p data-only="zh" data-not>Word meanings: <a href="https://en.wiktionary.org">Wiktionary</a>, CC BY-SA, by way of <a href="https://github.com/Vuizur/Wiktionary-Dictionaries">Wiktionary-Dictionaries</a>, shortened. Base forms and pronunciation: <a href="https://github.com/stkhat/langle">Langle</a> word data, CC BY-SA 4.0, <a href="https://github.com/open-dict-data/ipa-dict">ipa-dict</a>, MIT, and for Korean also <a href="https://github.com/garfieldnate/kengdic">kengdic</a>, MPL 2.0, and the National Institute of Korean Language's <a href="https://krdict.korean.go.kr">Korean Basic Dictionary</a>, CC BY-SA 2.0 KR. Many meanings were corrected by hand. Cantonese also uses CC-CEDICT.</p>
   <p>Academic reading: <a href="https://github.com/facebookresearch/flores">FLORES-200</a>, professional translations of Wikibooks, Wikinews and Wikivoyage, CC BY-SA 4.0. Grammar lessons and formal examples were written for this app.</p>
-  <p>Cantonese readings: <a href="https://github.com/CanCLID/ToJyutping">ToJyutping</a>. Taiwanese readings and recordings: <a href="https://sutian.moe.edu.tw/">Dictionary of Frequently-Used Taiwanese Taigi</a> (臺灣台語常用詞辭典), Ministry of Education, Taiwan, <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a>, recordings unaltered. Other readings: <a href="https://github.com/andreihar/taibun">Taibun</a>.</p>
+  <p>Cantonese readings: <a href="https://github.com/CanCLID/ToJyutping">ToJyutping</a>. Taiwanese readings and recordings: <a href="https://sutian.moe.edu.tw/">Dictionary of Frequently-Used Taiwanese Taigi</a> (臺灣台語常用詞辭典), Ministry of Education, Taiwan, <a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a>, recording files unaltered; the app joins them as they play. Other readings: <a href="https://github.com/andreihar/taibun">Taibun</a>.</p>
   <p>The annotated data here is shared under CC BY-SA 4.0.</p>
   <div class="end"><button id="ds-x" data-x data-u="done">Done</button></div>
 </dialog>
@@ -562,7 +564,7 @@ ja:'Give every piece the same length and weight; nothing is stressed. The r is a
 yue:'Cantonese has six tones, shown after each piece: ˉ high, ˊ rising, no mark middle, ˋ low falling, ˏ low rising, ˍ low. A final p, t or k is cut short, not released.',
 tl:'CAPITALS are the stressed part. Say every vowel clearly. ng is the sound in singer, and it can start a word.',
 zh_jp:'Cantonese readings of these characters, in Jyutping. The number is the tone, 1 to 6. Listen switches to a Cantonese voice if your device has one. For how people really speak, choose Cantonese as a language.',
-zh_tai:'Taiwanese (Hokkien) readings of these characters, in Tâi-lô. Where Taiwanese uses a different word, you get that word. Listen plays people recorded word by word, so sentences sound choppier than real speech and keep Mandarin word order. A few words, mostly names, have no recording and are skipped.',
+zh_tai:'Taiwanese (Hokkien) readings of these characters, in Tâi-lô. Where Taiwanese uses a different word, you get that word. Listen joins recordings of single words, all by one speaker, and changes tones where speech does, so it is close to real speech but not the same, and it keeps Mandarin word order. The readings show each word’s own tone. A few words, mostly names, have no recording and are skipped.',
 ko:'Give every piece about equal weight. aw is short, between aw and uh. Double letters are tight and sharp, with no puff of air.'};
 const S=Object.assign({p:'py',m:'show',z:'',r:'0.7',f:'all',lv:'a',words:[],texts:[],q:{}},(()=>{try{return JSON.parse(localStorage.getItem('zh-reader'))||{}}catch{return{}}})());
 if(!S.v3){S.v3=1;if(S.lv==='0')S.lv='a'} // texts now follow the reader's level unless they choose otherwise
@@ -933,7 +935,7 @@ async function restore(D,quiet){ // quiet: only add what is missing, leave the s
   }
   if(fresh){
     S.goals=arr(D.goals).filter(k=>Object.hasOwn(GOAL,k));
-    if(['show','hide'].includes(D.m))S.m=D.m;if(/^\d*$/.test(D.z))S.z=D.z;if(['0.5','0.7','0.9'].includes(D.r))S.r=D.r;if(/^[a0-3]$/.test(D.lv))S.lv=D.lv;
+    if(['show','hide'].includes(D.m))S.m=D.m;if(/^\d*$/.test(D.z))S.z=D.z;if(+D.r>=.4&&+D.r<=1.3)S.r=String(+D.r);if(/^[a0-3]$/.test(D.lv))S.lv=D.lv;
     S.tour=1;const me=Object.hasOwn(NATIVE,D.me)?D.me:'en';try{await speakAs(me)}catch{await speakAs('en')}
   }
   if(quiet)return;
@@ -1161,7 +1163,7 @@ function round(){
 let cur=null;
 const watch=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){
   if(cur!==e.target)hush();
-  cur=e.target;for(const v of['--bg','--ink','--ac'])document.body.style.setProperty(v,cur.style.getPropertyValue(v));
+  if(cur!==e.target)paceBar.hidden=true;cur=e.target;for(const v of['--bg','--ink','--ac'])document.body.style.setProperty(v,cur.style.getPropertyValue(v));
   let n=0,c=cur;while(c=c.nextElementSibling)n++;if(n<3&&!cur.classList.contains('wait'))more();
 }},{root:feed,rootMargin:'-50% 0px -50% 0px'});
 function more(list=round()){
@@ -1190,45 +1192,109 @@ const listen=b=>u('listen')+(S.lang==='zh'&&B().p==='tai'&&!tones_(b?.closest?b.
 let TAI=null,taiing=null;const tape=new Audio(),clips=new Map();tape.preload='auto';
 const tai=()=>taiing||(taiing=fetch('data/tai.json').then(r=>r.ok?r.json():Promise.reject()).then(r=>TAI=r).catch(()=>{taiing=null}));
 const said=z=>TAI?.w[z]??TAI?.w[z.replace('·','')]??'';
+const taiKey=z=>(z[0]==='·'?'·':'')+bare(z);
 const packs=new Map();
+/* One recording as samples: cut to the speech itself and brought to the same loudness as the others */
 function clip(i){
   if(!clips.has(i)){
-    const[n,a,l]=TAI.c.slice(i*5,i*5+3);
+    const[n,a,l,from,to]=TAI.c.slice(i*5,i*5+5);
     const got=packs.get(n)?packs.get(n).then(b=>b.slice(a,a+l)):fetch(`audio/tai/${n}.mp3`,{headers:{Range:`bytes=${a}-${a+l-1}`}}).then(r=>{
       if(!r.ok)throw 0;if(r.status===206)return r.arrayBuffer();
       const all=r.arrayBuffer();packs.set(n,all);return all.then(b=>b.slice(a,a+l))}); // a server that ignores Range sends the whole bundle
-    const url=got.then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})));url.catch(()=>{clips.delete(i);packs.delete(n)});clips.set(i,url);
+    const wave=got.then(b=>new Promise((ok,no)=>{const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;new C(1,1,HZ).decodeAudioData(b,ok,no)?.catch?.(no)})).then(d=>{
+      const x=d.getChannelData(0).slice(from*HZ/100|0,to*HZ/100|0),F=HZ/100,e=[];
+      for(let k=0;k+F<=x.length;k+=F){let v=0;for(let j=k;j<k+F;j++)v+=x[j]*x[j];e.push(Math.sqrt(v/F))}
+      const top=Math.max(...e),loud=e.flatMap((v,k)=>v>top*.25?[k]:[]),p=Math.max(e.findIndex(v=>v>top*.035),loud[0]-11),soft=e.flatMap((v,k)=>v>top*.07?[k]:[]),z=Math.min(soft.at(-1),loud.at(-1)+7); // no more than a consonant's worth of quiet sound at either end
+      const y=x.slice(Math.max(0,(p-1.5)*F|0),(z+2)*F),on=e.filter(v=>v>top*.2),g=Math.min(.1/Math.sqrt(on.reduce((m,v)=>m+v*v,0)/on.length),.9/y.reduce((m,v)=>Math.max(m,Math.abs(v)),0));
+      return y.map(v=>v*g)});
+    wave.catch(()=>{clips.delete(i);packs.delete(n)});clips.set(i,wave);
   }
   return clips.get(i);
 }
-async function playTai(ws,on,end){
-  const me=job;
-  if(tape.paused&&!tape.dataset.ok){tape.dataset.ok=1;tape.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';tape.play().catch(()=>{})} // keeps the tap that phones ask for before sound
-  await tai();if(me!==job)return;
-  const ids=ws.flatMap(w=>said(w).split(' ').filter(Boolean).map(Number));
-  if(!ids.length)return end&&TAI?end(0):(hush(),quiet(u('q_tai')));
-  const rate={'0.5':.75,'0.7':1}[S.r]||1.2;
-  ids.slice(0,4).forEach(clip);
-  for(const[n,i]of ids.entries()){
-    let url;try{url=await clip(i)}catch{if(me===job){hush();quiet(u('q_tai'))}return}
-    if(me!==job)return;
-    if(ids[n+4]!=null)clip(ids[n+4]);
-    const[a,b]=TAI.c.slice(i*5+3,i*5+5);
-    const ok=await new Promise(done=>{
-      let t=0;const fin=x=>{clearTimeout(t);tape.onended=tape.onerror=tape.onplaying=tape.onloadedmetadata=null;done(x)};
-      tape.onloadedmetadata=()=>{tape.playbackRate=rate;tape.currentTime=a/100};
-      tape.onplaying=()=>{clearTimeout(t);t=setTimeout(()=>fin(1),Math.max(60,(b/100-tape.currentTime)*1000/rate));if(!n)on?.()};
-      tape.onended=()=>fin(1);tape.onerror=()=>fin(0);t=setTimeout(()=>fin(0),6000);
-      playTai.stop=()=>fin(0);tape.src=url;tape.defaultPlaybackRate=rate;tape.play().catch(e=>{if(e.name!=='AbortError')fin(0)});
-    });
-    if(me!==job)return;
-    if(!ok){hush();return quiet(u('q_tai'))}
+const HZ=24000;
+/* Change the length of a sound without changing its pitch: overlap short slices, each picked where it best continues the last one (WSOLA) */
+function squeeze(x,f){
+  const N=720,H=N/2,S=200;if(Math.abs(f-1)<.04||x.length<N*2)return x;
+  const out=new Float32Array(Math.ceil(x.length/f)+N),at=(i)=>x[i]||0;let last=0,end=0;
+  for(let k=0;;k++){
+    const want=Math.round(k*H*f);if(want+H>=x.length)break;
+    let best=want;
+    if(k){let top=-Infinity;for(let d=-S;d<=S;d+=2){const p=want+d;if(p<0)continue;let c=0,e=1e-9;for(let j=0;j<N;j+=4){const v=at(p+j);c+=v*at(last+H+j);e+=v*v}c/=Math.sqrt(e);if(c>top){top=c;best=p}}}
+    for(let j=0;j<N;j++)out[k*H+j]+=at(best+j)*(k||j>H?.5-.5*Math.cos(2*Math.PI*j/N):1);
+    last=best;end=k*H+N;
   }
-  tape.pause();end?.(1);
+  return out.slice(0,Math.min(end,Math.ceil(x.length/f)+H));
+}
+function wav(x){
+  const b=new DataView(new ArrayBuffer(44+x.length*2)),t=(o,s)=>{for(let i=0;i<4;i++)b.setUint8(o+i,s.charCodeAt(i))};
+  t(0,'RIFF');b.setUint32(4,36+x.length*2,true);t(8,'WAVE');t(12,'fmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,HZ,true);b.setUint32(28,HZ*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);t(36,'data');b.setUint32(40,x.length*2,true);
+  for(let i=0;i<x.length;i++)b.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+/* The clips of a phrase. Most Taiwanese syllables change tone before another one: TAI.w has that inside words, TAI.s for small words that lean on the next ('!': not before a particle) */
+function takes(ws){
+  ws=ws.filter(w=>said(w));
+  return ws.flatMap((w,n)=>{const s=n<ws.length-1&&TAI.s?.[w];return(s&&!(s[0]==='!'&&/^[的了過著嗎呢吧啊呀]/.test(ws[n+1]))?s.replace('!',''):said(w)).split(' ')}).filter(Boolean);
+}
+const made=new Map();
+/* A whole phrase as one sound: syllables shortened as in running speech, and each blended into the next */
+function phrase(ws){
+  const r=+S.r,key=r+ws.join(' ');
+  if(!made.has(key)){
+    const ids=takes(ws);
+    const job_=Promise.all(ids.map(i=>clip(parseInt(i)))).then(xs=>{
+      const parts=xs.map((x,n)=>{
+        const end=n===xs.length-1,k=+TAI.n?.[parseInt(ids[n])]||1;
+        if(ids[n].endsWith('c'))x=x.slice(0,x.length*.56|0);
+        const want=(xs.length===1?.46*k:end?.25*k+.15:.25*k)*HZ;
+        return squeeze(x,Math.max(Math.min(1,r+.3),Math.min(2,x.length*r/want)));
+      });
+      const lap=HZ*.03|0,gap=HZ*.12/r|0,out=new Float32Array(parts.reduce((m,p)=>m+p.length,0)+gap);let o=0;
+      parts.forEach((p,n)=>{
+        if(n)o-=Math.min(lap,p.length>>1);
+        const first=Math.min(lap,p.length>>1);
+        for(let j=0;j<p.length;j++){let g=1;if(j<first)g=n?Math.sin(Math.PI/2*j/first):Math.min(1,j/120);if(p.length-j<=lap)g*=Math.sin(Math.PI/2*(p.length-j)/lap);out[o+j]+=p[j]*g}
+        o+=p.length});
+      return{url:wav(out.subarray(0,o+gap)),r};
+    });
+    job_.catch(()=>made.delete(key));made.set(key,job_);
+    if(made.size>30){const[k,v]=made.entries().next().value;made.delete(k);v.then(m=>URL.revokeObjectURL(m.url),()=>{})}
+  }
+  return made.get(key);
+}
+async function playTai(ws,on,end){
+  const me=job,fail=()=>{if(me===job){hush();quiet(u('q_tai'))}};
+  if(!tape.ok){tape.ok=1;tape.src=wav(new Float32Array(1200));tape.play().catch(()=>{})} // keeps the tap that phones ask for before sound
+  await tai();if(me!==job)return;
+  if(!TAI||!takes(ws).length)return end&&TAI?end(0):fail();
+  let m;try{m=await phrase(ws)}catch{return fail()}
+  if(me!==job)return;
+  const ok=await new Promise(done=>{
+    let t=setTimeout(()=>fin(0),8000);const fin=x=>{clearTimeout(t);tape.onended=tape.onerror=tape.onplaying=null;tape.made=0;done(x)};
+    tape.onplaying=()=>{clearTimeout(t);on?.()};tape.onended=()=>fin(1);tape.onerror=()=>fin(0);playTai.stop=()=>fin(0);
+    tape.src=m.url;tape.made=m.r;tape.defaultPlaybackRate=tape.playbackRate=S.r/m.r;tape.play().catch(e=>{if(e.name!=='AbortError')fin(0)});
+  });
+  if(me!==job)return;
+  if(!ok)return fail();
+  end?.(1);
 }
 let job=0;
 function hush(){job++;manda=false;tape.pause();playTai.stop?.();playTai.stop=null;if(canTalk&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();for(const l of document.querySelectorAll('.ln.on'))l.classList.remove('on');for(const b of document.querySelectorAll('[data-do=play]')){b.textContent=listen(b);delete b.dataset.on}}
-S.r={'0.85':'0.7','0.6':'0.5'}[S.r]||S.r;
+if(!(+S.r>=.4&&+S.r<=1.3))S.r='0.7';
+/* one speed, two sliders: in the settings, and at the bottom of the screen once you press Listen */
+const paceBar=document.createElement('div');paceBar.id='pace';paceBar.className='pace';paceBar.hidden=true;
+paceBar.innerHTML='<label for="p-rate"></label><input type="range" class="rate" id="p-rate" min="0.4" max="1.3" step="0.05"><output></output>';document.body.append(paceBar);
+function pace(){
+  paceBar.firstChild.textContent=u('speed');
+  for(const r of document.querySelectorAll('.rate')){const t=(+S.r).toLocaleString(mine(),{minimumFractionDigits:2})+'×';r.value=S.r;r.setAttribute('aria-label',u('speed'));r.setAttribute('aria-valuetext',t);r.nextElementSibling.textContent=t}
+}
+document.addEventListener('input',e=>{if(!e.target.classList.contains('rate'))return;S.r=String(+e.target.value);pace();if(!tape.paused&&tape.made)tape.playbackRate=S.r/tape.made});
+document.addEventListener('change',e=>{
+  if(!e.target.classList.contains('rate'))return;keep();
+  const b=document.querySelector('[data-do=play][data-on]');
+  if(b){if(!hok()){const n=play.n;hush();play(b.closest('.card'),b,n)}} // a device voice keeps its speed until it starts again
+  else if(e.target.id==='s-rate'){const t=cur&&ALL.get(cur.dataset.id),l=t?.w?.[0];if(l&&!t.abc){hush();const p=phrases(l)[0];speak(hok()?p.map(w=>lit(w,t)):p)}}
+});
 const vlang=()=>S.lang==='zh'&&B().p==='jp'&&!manda?'zh-HK':L().v;
 /* all device voices for the language, clearest first */
 function voices(){
@@ -1257,7 +1323,7 @@ function quiet(m){
 }
 /* Say one phrase. If a voice stays silent, try the next one, then the device's own default. */
 function speak(s,on,end){
-  if(hok())return playTai([].concat(s).map(z=>(z[0]==='·'?'·':'')+bare(z)),on,end);
+  if(hok())return playTai([].concat(s).map(taiKey),on,end);
   const me=job,v=voices(),pick=v.find(x=>x.voiceURI===B()[vkey()]);
   const tries=[...new Set([pick,...v].filter(Boolean))].slice(0,2);tries.push(null);
   const text=s.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
@@ -1283,16 +1349,17 @@ function phrases(l){
   if(c.length)o.push(c);
   return hok()?o:o.map(glue);
 }
-function play(c,b){
+function play(c,b,at=0){
   if(b.dataset.on)return hush();
-  hush();const me=job,t=ALL.get(c.dataset.id),ls=[...c.querySelectorAll('.ln')];b.textContent=u('stop');b.dataset.on=1;
+  hush();const me=job,t=ALL.get(c.dataset.id),ls=[...c.querySelectorAll('.ln')];b.textContent=u('stop');b.dataset.on=1;paceBar.hidden=false;
   manda=tones_(t.id);const all=t.abc?t.w.flatMap((l,i)=>l.map(w=>[w[3],i])):t.w.flatMap((l,i)=>phrases(l).map(p=>[hok()?p.map(w=>lit(w,t)):p,i]));
-  const from=n=>{if(me!==job)return;if(n>=all.length)return hush();const[p,i]=all[n];speak(p,()=>ls.forEach((x,j)=>x.classList.toggle('on',i===j)),()=>from(n+1))};from(0);
+  const from=n=>{if(me!==job)return;if(n>=all.length)return hush();play.n=n;const[p,i]=all[n];speak(p,()=>ls.forEach((x,j)=>x.classList.toggle('on',i===j)),()=>from(n+1));if(hok()&&all[n+1])tai().then(()=>me===job&&phrase(all[n+1][0].map(taiKey)).catch(()=>{}))};from(at<all.length?at:0);
 }
 
 function look(){
   document.body.classList.toggle('nop',B().p==='no');document.body.classList.toggle('nom',S.m==='hide');
   const hk=B().p==='en'?S.lang:S.lang+'_'+B().p;$('hint').textContent=HINT[hk]||'';$('hint').hidden=!HINT[hk]||mine()!=='en';
+  pace();
   S.z?root.style.setProperty('--z',S.z+'px'):root.style.removeProperty('--z');
   if(S.lang==='zh'&&/jp|tai/.test(B().p)&&!READ)readings();if(hok())tai();
   for(const b of document.querySelectorAll('[data-do=play]'))if(!b.dataset.on)b.textContent=listen(b);
