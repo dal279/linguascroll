@@ -1281,13 +1281,13 @@ function nvStart(){
     if(m.type==='progress'){nvP=m.p;nvLook()}
     else if(m.type==='ready'){NV='on';nvLook();navigator.storage?.persist?.()}
     else if(m.type==='failed')bad(m.message);
-    else{const w=nvWait.get(m.id);nvWait.delete(m.id);if(w)m.audio?w[0](m.audio):w[1](m.error);nvW.ms=m.ms}
+    else{const w=nvWait.get(m.id);nvWait.delete(m.id);if(w)m.audio?w[0](m.audio):w[1](m.error);if(m.ms){nvW.ms=m.ms;nvLook()}}
   };
   nvW.postMessage({type:'init'});
 }
 function nvLook(){
   const show=min_()&&!window.claude;$('nvbox').hidden=!show;$('p-nv').hidden=!show||!!NV||S.nv==='0';$('p-nv').textContent=u('nv_get');
-  $('nv-t').textContent=NV==='load'?u('nv_load',Math.round(nvP*100)):NV==='bad'?u('nv_bad'):nvOn()?u('nv_on'):u('nv_why');
+  $('nv-t').textContent=NV==='load'?u('nv_load',Math.round(nvP*100)):NV==='bad'?u('nv_bad'):nvOn()?u('nv_on')+(nvW.ms?` ⏱ ${(nvW.ms/1000).toFixed(1)} s`:''):u('nv_why');
   $('nv-b').hidden=NV==='load';$('nv-b').textContent=NV==='on'?u(S.nv==='1'?'nv_off':'nv_use'):u('nv_get');
   if(show&&hok()&&S.nv==='1'&&!NV)nvStart();
 }
