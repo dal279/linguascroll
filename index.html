@@ -151,7 +151,7 @@ dialog .big{font-size:60px;line-height:1.2;margin:0}
 dialog p{margin:4px 0}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .pace{display:flex;align-items:center;gap:12px;max-width:420px}.pace input{flex:1;min-width:0;height:44px;margin:0;accent-color:currentColor;cursor:pointer}.pace output{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
-#pace{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:20;padding:2px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}#pace[hidden]{display:none}
+#pace{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 auto;z-index:20;padding:2px 18px;border-radius:14px;background:var(--ink);color:var(--bg)}#pace[hidden]{display:none}#pace input{appearance:none;-webkit-appearance:none;background:linear-gradient(var(--bg),var(--bg)) center/100% 4px no-repeat}#pace input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:0}#pace input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--bg);border:0}#pace input:focus-visible{outline:2px solid var(--bg);outline-offset:-6px;border-radius:12px}
 .seg button,.list button{border:1.5px solid #1b1b22}
 .seg [aria-pressed=true]{background:#1b1b22;color:#fff}
 .list{display:grid;gap:6px}
